@@ -9,20 +9,18 @@
         <!-- main page content -->
         <div class="main-container container top-20 maha-page maha-page--applications">
             <?php 
-            $sql = "SELECT tp.*,td.Name As Category,tu.CompName,tcm.Name As JobTypeName,tu.Photo AS CompLogo FROM tbl_favourite_jobs tfj 
-                    LEFT JOIN tbl_post_jobs tp ON tfj.JobId=tp.id 
+            $sql = "SELECT tp.*,td.Name As Category,tu.CompName,tcm.Name As JobTypeName,tu.Photo AS CompLogo FROM tbl_post_jobs tp 
                     LEFT JOIN tbl_category td ON td.id=tp.CatId 
                     LEFT JOIN tbl_users tu ON tu.id=tp.CompId 
-                    LEFT JOIN tbl_common_master tcm ON tcm.id=tp.JobType WHERE tfj.UserId='$userid'";
-           
-                    
-            $sql.="  ORDER BY tfj.CreatedDate DESC"; 
+                    LEFT JOIN tbl_common_master tcm ON tcm.id=tp.JobType WHERE tp.DeletStatus=0 ";
+            $sql.=" AND tp.CompId='$CompUserId'";
+            $sql.=" ORDER BY tp.CreatedDate DESC";
             $rncnt = getRow($sql);
                      ?>
             <div class="maha-page-header maha-page-header--solo">
                 <div>
                     <h1 class="maha-page-title">Job applications</h1>
-                    <p class="maha-page-sub"><?php echo (int)$rncnt; ?> saved role<?php echo ((int)$rncnt !== 1) ? 's' : ''; ?></p>
+                    <p class="maha-page-sub"><?php echo (int)$rncnt; ?> posted job<?php echo ((int)$rncnt !== 1) ? 's' : ''; ?></p>
                 </div>
             </div>
  <?php 
