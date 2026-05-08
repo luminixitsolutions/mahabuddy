@@ -1,0 +1,422 @@
+<?php include 'header.php' ?> 
+
+
+<style>
+    select{
+        border: 0px;
+    }
+</style>
+        <!-- main page content -->
+        <div class="main-container container top-20 maha-page maha-page--applications">
+            <?php 
+            $sql = "SELECT tp.*,td.Name As Category,tu.CompName,tcm.Name As JobTypeName,tu.Photo AS CompLogo FROM tbl_favourite_jobs tfj 
+                    LEFT JOIN tbl_post_jobs tp ON tfj.JobId=tp.id 
+                    LEFT JOIN tbl_category td ON td.id=tp.CatId 
+                    LEFT JOIN tbl_users tu ON tu.id=tp.CompId 
+                    LEFT JOIN tbl_common_master tcm ON tcm.id=tp.JobType WHERE tfj.UserId='$userid'";
+           
+                    
+            $sql.="  ORDER BY tfj.CreatedDate DESC"; 
+            $rncnt = getRow($sql);
+                     ?>
+            <div class="maha-page-header maha-page-header--solo">
+                <div>
+                    <h1 class="maha-page-title">Job applications</h1>
+                    <p class="maha-page-sub"><?php echo (int)$rncnt; ?> saved role<?php echo ((int)$rncnt !== 1) ? 's' : ''; ?></p>
+                </div>
+            </div>
+ <?php 
+                                 
+                     $row = getList($sql);
+                     foreach($row as $result){
+                        $sql2 = "SELECT tu.*,taj.CreatedDate As AppliedDate,taj.CreatedTime As Appliedtime FROM tbl_applied_jobs taj INNER JOIN tbl_users tu ON tu.id=taj.UserId WHERE taj.JobId='".$result['id']."'";
+$rncnt2 = getRow($sql2);
+
+                        ?>
+            <div class="row mb-2">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body p-0">
+                            <ul class="list-group list-group-flush bg-none">
+                               
+                                <li class="list-group-item">
+                                    <div class="row align-items-start g-2">
+                                        <div class="col-auto" style="padding:0px 0px 0px 5px;">
+                                            <a href="applicants.php?id=<?php echo $result['id']; ?>">
+                                            <div class="avatar avatar-60 shadow-sm card rounded-15 p-1">
+                                                <?php if($result['CompLogo'] == ''){?>
+                                                <img src="comp_logo.jpg" alt="" class="rounded-15" style="width:52px;height: 52px;">
+                                            <?php } else {?>
+                                                <img src="../uploads/<?php echo $result['CompLogo'];?>" alt="" class="rounded-15" style="width:52px;height: 52px;">
+                                            <?php } ?>
+                                            </div></a>
+                                        </div>
+                                        <div class="col align-self-center min-width-0" style="padding-left: 8px;">
+                                           <a href="applicants.php?id=<?php echo $result['id']; ?>" style="color:black;"><?php echo $result['Title']; ?></a><br>
+                                            <p class="text-secondary size-12 mb-0" style="font-weight: 700;"><?php echo $result['CompName']; ?></p>
+                                            <p class="text-secondary  mb-0" style="font-size:12px;"><?php echo $result['JobLocation']; ?></p>
+                                            <p class="text-secondary size-12 mb-0" style="font-weight: 700;">&#8377;<?php echo $result['MinSalary'];?> - &#8377;<?php echo $result['MaxSalary'];?> / month</p>
+                                    <div class="row mb-1">
+                                        <div class="col-5" >
+                                            <p class="text-secondary size-12 mb-0" style="font-weight: 700;"><?php echo $result['JobTypeName'];?>  </p>
+                                        </div>
+
+                                        <div class="col-7" style="padding:0px;">
+                                            <p class="text-secondary size-12 mb-0" style="font-weight: 700;"><?php echo $result['Experience'];?> experience</p>
+                                        </div>
+                                    </div>
+                                       
+                                     
+                                    
+
+                                        </div>
+                                      
+                                       <div class="col-auto text-end flex-shrink-0 ps-0">
+                                            <p class="text-secondary mb-0 maha-job-card-date" style="font-size: 0.95rem;">(<?php echo $rncnt2;?>)</p>
+                                        </div>
+                                        
+                                        <!-- swiper categories -->
+                                        <div style="padding-top: 10px;">
+ <div class="alert alert-danger" role="alert" id="danger_message<?php echo $result['id']; ?>" style="display: none;padding: 12px 12px;"></div>
+                           <div class="alert alert-success" role="alert" id="success_message<?php echo $result['id']; ?>" style="display: none;padding: 12px 12px;"></div>
+                       </div>
+
+
+                                    </div>
+                                </li>
+                                
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+<?php } ?>
+        <br><br><br>
+            
+            
+            <div class="row" style="display:none;">
+                <div class="col-12 col-md-6 col-lg-4 mb-3">
+                    <div class="card text-center overflow-hidden">
+                        <figure class="m-0 p-0 position-absolute top-0 start-0 w-100 h-100 coverimg">
+                            <img src="assets/img/image1.png" alt="">
+                        </figure>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-6 col-md-4 col-lg-3">
+                                    <div class="card text-center shadow-sm">
+                                        <div class="card-body">
+                                            <div
+                                                class="avatar avatar-80 rounded-circle shadow-danger shadow-sm p-1 mb-3">
+                                                <div id="circlesaving"></div>
+                                            </div>
+                                            <p class="text-secondary size-10 mb-0">Dream Car</p>
+                                            <p>15402k<span class="text-secondary size-10"> Saving</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 mb-4">
+                    <div class="card text-center overflow-hidden">
+                        <figure class="m-0 p-0 position-absolute top-0 start-0 w-100 h-100 coverimg">
+                            <img src="assets/img/image4.jpg" alt="">
+                        </figure>
+                        <div class="card-body">
+                            <div class="row justify-content-end">
+                                <div class="col-6 col-md-4 col-lg-3">
+                                    <div class="card text-center shadow-sm">
+                                        <div class="card-body">
+                                            <div
+                                                class="avatar avatar-80 rounded-circle shadow-warning shadow-sm p-1 mb-3">
+                                                <div id="circlesaving2"></div>
+                                            </div>
+                                            <p class="text-secondary size-10 mb-0">Dream Home</p>
+                                            <p>55402k<span class="text-secondary size-10"> Saving</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            
+
+            
+
+
+    </main>
+    <!-- Page ends-->
+
+   <?php include 'footer.php';?>
+
+    <!-- filter menu -->
+   <?php include 'inc-home-filter.php';?>
+
+    <!-- filter menu ends-->
+    <!-- Required jquery and libraries -->
+    <script src="assets/js/jquery-3.3.1.min.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    <script src="assets/vendor/bootstrap-5/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Customized jquery file  -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/color-scheme.js"></script>
+
+    <!-- PWA app service registration and works -->
+    <script src="assets/js/pwa-services.js"></script>
+
+    <!-- Chart js script -->
+    <script src="assets/vendor/chart-js-3.3.1/chart.min.js"></script>
+
+    <!-- Progress circle js script -->
+    <script src="assets/vendor/progressbar-js/progressbar.min.js"></script>
+
+    <!-- swiper js script -->
+    <script src="assets/vendor/swiperjs-6.6.2/swiper-bundle.min.js"></script>
+
+    <!-- page level custom script -->
+    <script src="assets/js/app.js"></script>
+  <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script> 
+<script type="text/javascript">
+    function applyJob(jobid){
+        var action = 'applyJob';
+      $.ajax({
+  type: "POST",
+  url: "ajax_files/ajax_jobs.php",
+   data:{action:action,jobid:jobid},  
+     beforeSend:function(){
+     $('#applybtn'+jobid).attr('disabled','disabled');
+     $('#applybtn'+jobid).text('Please Wait...');
+    },
+  success: function(data){
+    console.log(data);
+    if(data == 0){
+        $('#danger_message'+jobid).css('display','block').html("Already Applied");
+                      setTimeout(function(){  
+        $('#danger_message'+jobid).fadeOut("Slow"); 
+                    }, 2000); 
+        $('#applybtn'+jobid).text('Apply Now');               
+    }
+    else{
+        $('#success_message'+jobid).css('display','block').html("Applied Job");
+                      setTimeout(function(){  
+        $('#success_message'+jobid).fadeOut("Slow"); 
+                    }, 2000); 
+        $('#applybtn'+jobid).attr('disabled',true);
+        $('#applybtn'+jobid).text('Applied');              
+    }
+     //toastr.success('Applied Job', 'Success', {timeOut: 1000});
+        
+  }
+  });
+    }
+
+     function saveJob(jobid){
+        var action = 'saveJob';
+        var savedid = $('#savedid'+jobid).val();
+      $.ajax({
+  type: "POST",
+  url: "ajax_files/ajax_jobs.php",
+   data:{action:action,jobid:jobid,savedid:savedid},  
+     beforeSend:function(){
+     $('#savebtn'+jobid).attr('disabled','disabled');
+     $('#savebtn'+jobid).text('Please Wait...');
+    },
+  success: function(data){
+    console.log(data);
+    if(data == 0){
+        /*$('#danger_message'+jobid).css('display','block').html("Already Saved");
+                      setTimeout(function(){  
+        $('#danger_message'+jobid).fadeOut("Slow"); 
+                    }, 2000); */
+        //toastr.info('Already Saved', 'Error', {timeOut: 1000});
+        $('#savedid'+jobid).val(1);
+        $('#savebtn'+jobid).html('<i class="nav-icon bi bi-heart" style="font-size:12px;"></i> Save');   
+        //$('#savebtn2'+jobid).html('<i class="nav-icon bi bi-heart"></i>');            
+    }
+    else{
+        /*$('#success_message'+jobid).css('display','block').html('Saved');
+                      setTimeout(function(){  
+        $('#success_message'+jobid).fadeOut("Slow"); 
+                    }, 2000); */
+        $('#savedid'+jobid).val(0);
+        toastr.success('Saved', 'Success', {timeOut: 1000});
+        $('#savebtn'+jobid).html('<i class="nav-icon bi bi-heart-fill" style="font-size:12px;"></i> Saved');   
+        //$('#savebtn2'+jobid).html('<i class="nav-icon bi bi-heart-fill"></i>');              
+    }
+     $('#savebtn'+jobid).attr('disabled',false);
+     
+        
+  }
+  });
+    }
+    function salaryList(){
+     var action = 'salaryList';
+      $.ajax({
+  type: "POST",
+  url: "ajax_files/ajax_dropdowns.php",
+   data:{action:action},  
+  success: function(data){
+    //console.log(data);
+      $('.salarylist').html(data);
+  }
+  });
+}
+
+function recentPostList(){
+     var action = 'recentPostList';
+      $.ajax({
+  type: "POST",
+  url: "ajax_files/ajax_dropdowns.php",
+   data:{action:action},  
+  success: function(data){
+    //console.log(data);
+      $('.recentpostlist').html(data);
+  }
+  });
+}
+
+function jobTypeList(){
+     var action = 'jobTypeList';
+      $.ajax({
+  type: "POST",
+  url: "ajax_files/ajax_dropdowns.php",
+   data:{action:action},  
+  success: function(data){
+    //console.log(data);
+      $('.jobtypelist').html(data);
+  }
+  });
+}
+
+ function skillList(){
+     var action = 'viewSkills';
+     var CatId = '';
+      $.ajax({
+  type: "POST",
+  url: "ajax_files/ajax_dropdowns.php",
+   data:{action:action,CatId:CatId},  
+  success: function(data){
+      $('.skilllist').html(data);
+  }
+  });
+}
+
+function load_data(query)
+ {
+ var action = 'viewSkills';
+ var CatId = '';
+ var SkillId = $('#SkillId').val();
+  $.ajax({
+   url:"ajax_files/ajax_dropdowns.php",
+   method:"POST",
+   data:{action:action,CatId:CatId,query:query,SkillId:SkillId},
+   success:function(data)
+   {
+   $('.skilllist').html(data);
+    
+   }
+  });
+ }
+
+function get_filter(class_name,id)
+    {
+        var filter = [];
+        $('.'+class_name+':checked').each(function(){
+            filter.push($(this).val());
+        });
+        console.log(filter);
+        $('#'+id).val(filter);
+        return filter;
+
+    }
+
+function getval(){
+     get_filter('salary_range','SalaryRangeId');
+     get_filter('skillid','SkillId');
+     get_filter('jobtypeid','JobTypeId');
+       //console.log(SalaryRange);
+}
+
+ function chooseJobRoll(id,name){
+    $('#recent_post_id').html(name);
+    $('#RecentPostId').val(id);
+    $('body').removeClass('filter-open3');
+ }
+
+$(document).ready(function(){
+salaryList();
+skillList();
+recentPostList();
+jobTypeList();
+
+ $('#search_text').keyup(function(){
+  var search = $(this).val();
+  if(search != '')
+  {
+   load_data(search);
+  }
+  else
+  {
+   load_data();
+  }
+ });
+
+ var body = $('body');
+    var bodyParent = $('html');
+
+    $('.filter-btn2').on('click', function () {
+        if (body.hasClass('filter-open2') === true) {
+            body.removeClass('filter-open2');
+        } else {
+            body.addClass('filter-open2');
+        }
+
+        return false;
+    });
+    $('.filter-close').on('click', function () {
+        if (body.hasClass('filter-open2') === true) {
+            body.removeClass('filter-open2');
+        }
+    });
+
+    $('.filter-btn3').on('click', function () {
+        if (body.hasClass('filter-open3') === true) {
+            body.removeClass('filter-open3');
+        } else {
+            body.addClass('filter-open3');
+        }
+
+        return false;
+    });
+    $('.filter-close').on('click', function () {
+        if (body.hasClass('filter-open3') === true) {
+            body.removeClass('filter-open3');
+        }
+    });
+
+    $('.filter-btn4').on('click', function () {
+        if (body.hasClass('filter-open4') === true) {
+            body.removeClass('filter-open4');
+        } else {
+            body.addClass('filter-open4');
+        }
+
+        return false;
+    });
+    $('.filter-close').on('click', function () {
+        if (body.hasClass('filter-open4') === true) {
+            body.removeClass('filter-open4');
+        }
+    });
+
+     });
+</script>
+</body>
+
+</html>

@@ -1,0 +1,49 @@
+/**
+ * Maha Job — job seeker app (jobapp)
+ * Loaded after maha-pages.css; job feed, search, and detail tweaks.
+ */
+
+/* Home / jobs list: search + filter strip sits under fixed header */
+body.theme-maha .maha-page--jobs .main-container.container {
+  padding-bottom: 0.25rem;
+}
+
+/* Job cards in feed */
+.maha-page--jobs .list-group-item {
+  border-color: #f1f5f9 !important;
+  padding: 0.85rem 1rem !important;
+}
+
+.maha-page--jobs .row.mb-2 > .col-12 > .card {
+  border: none !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06) !important;
+  overflow: hidden;
+}
+
+/* Filter tags row (swiper) on home / jobs */
+.maha-page--jobs .connectionwiper .tag.border {
+  border-radius: 999px;
+  border-color: #e2e8f0 !important;
+  background: #fff;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.maha-page--jobs .connectionwiper .tag.border.active {
+  border-color: #99f6e4 !important;
+  background: linear-gradient(180deg, #ecfdf5 0%, #f0fdfa 100%);
+  color: #0f766e;
+}
+
+/* Apply / Save row buttons — slightly tighter */
+.maha-page--jobs .btn-small.shadow-sm {
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+}
+
+/* Job detail: hero card on legacy layout */
+.maha-page--job-detail .card.card-theme {
+  border-radius: 0 0 18px 18px !important;
+  border: none !important;
+}

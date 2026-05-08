@@ -1,0 +1,764 @@
+/**
+ * Maha Company — list & form pages (mobile web)
+ * Use with .maha-main (see header.php) + .maha-page on .main-container
+ */
+
+.maha-main {
+  background: linear-gradient(180deg, var(--finwallapp-page-bg-2, #ecfdf5) 0%, var(--finwallapp-page-bg-1, #f8fafc) 45%, #fff 100%);
+  min-height: 100%;
+}
+
+/* Compact fixed header: 6 + 44 (buttons) + 6 = 56px total bar height */
+.theme-maha .header.position-fixed {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+}
+
+/* Default: no extra top padding on main container (per theme layout) */
+body.theme-maha .main-container.container.top-20 {
+  padding-top: 0px !important;
+}
+
+/* job-details.php?id=55 — restore offset under fixed header */
+body.theme-maha .main-container.container.top-20.maha-job-detail-pt-header {
+  padding-top: 65px !important;
+}
+
+.maha-page {
+  padding-bottom: 5rem;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+.maha-page--form .maha-form-card {
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Post job wizard — full width within page column */
+.maha-page--post-job.maha-page--form .maha-form-card {
+  max-width: 100%;
+}
+
+.maha-page--post-job .maha-form-card .card-body {
+  padding: 1rem 0.9rem !important;
+}
+
+/* Simple form wizard (post-job) */
+.maha-wizard-progress {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  padding: 0 0.15rem;
+}
+
+.maha-wizard-progress-step {
+  flex: 1;
+  text-align: center;
+  padding: 0.45rem 0.25rem 0.55rem;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #94a3b8;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.maha-wizard-progress-step .num {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.15rem;
+  color: #cbd5e1;
+}
+
+.maha-wizard-progress-step .lbl {
+  display: block;
+}
+
+.maha-wizard-progress-step.is-active {
+  background: linear-gradient(145deg, #ecfdf5 0%, #f0fdfa 100%);
+  border-color: #99f6e4;
+  color: #0f766e;
+}
+
+.maha-wizard-progress-step.is-active .num {
+  color: #0d9488;
+}
+
+.maha-wizard-progress-step.is-done {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #15803d;
+}
+
+.maha-wizard-progress-step.is-done .num {
+  color: #16a34a;
+}
+
+.maha-wizard-step {
+  display: none;
+  animation: mahaWizIn 0.25s ease;
+}
+
+.maha-wizard-step.is-active {
+  display: block;
+}
+
+@keyframes mahaWizIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.maha-wizard-toolbar {
+  border-color: #e2e8f0 !important;
+}
+
+.maha-wizard-toolbar .btn {
+  border-radius: 12px;
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+}
+
+.maha-wizard-toolbar .btn-outline-secondary {
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+.maha-wizard-toolbar .btn-primary {
+  background: linear-gradient(145deg, #14b8a6 0%, #0d9488 100%);
+  border: none;
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.3);
+}
+
+.maha-wizard-toolbar .btn-success {
+  background: linear-gradient(145deg, #22c55e 0%, #16a34a 100%);
+  border: none;
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.28);
+}
+
+/* Page title row */
+.maha-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 0.65rem;
+  margin-top: 0;
+  padding: 0 2px 0;
+}
+
+.maha-page-header--solo {
+  margin-bottom: 0.5rem;
+}
+
+.maha-page-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.2rem 0;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.maha-page-sub {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.maha-btn-add {
+  flex-shrink: 0;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.5rem 1rem !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  line-height: 1.2 !important;
+  border: none !important;
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.35) !important;
+}
+
+.maha-btn-add i {
+  font-size: 1rem;
+}
+
+/* List cards */
+.maha-list-stack {
+  --bs-gutter-y: 0.75rem;
+}
+
+.maha-list-card {
+  border: none !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06) !important;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+  background: #fff;
+}
+
+.maha-list-card .card-body {
+  padding: 1rem 1rem !important;
+}
+
+.maha-list-card:active {
+  transform: scale(0.995);
+}
+
+.maha-list-card h6,
+.maha-list-card h6 a {
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 0.25rem;
+  text-decoration: none;
+}
+
+.maha-list-card h6 a:hover {
+  color: #0d9488;
+}
+
+.maha-list-card .list-group-item {
+  border-color: #f1f5f9 !important;
+  padding: 0.85rem 1rem !important;
+}
+
+.maha-page-header.text-center {
+  justify-content: center;
+  text-align: center;
+}
+
+.maha-page-header.text-center .maha-page-title {
+  width: 100%;
+}
+
+.maha-actions {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.maha-actions a {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #475569 !important;
+  text-decoration: none !important;
+  transition: background 0.15s, color 0.15s;
+}
+
+.maha-actions a:hover {
+  background: #e2e8f0;
+  color: #0d9488 !important;
+}
+
+/* Job / application feed cards */
+.maha-page--jobs .row.mb-2 .col-12 > .card,
+.maha-page--applications .row.mb-2 .col-12 > .card {
+  border: none !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06) !important;
+  overflow: hidden;
+}
+
+.maha-page--jobs .list-group-item,
+.maha-page--applications .list-group-item {
+  border-color: #f1f5f9 !important;
+  padding: 0.85rem 1rem !important;
+}
+
+/* jobs.php: date column must not wrap (was col-2 too narrow) */
+.maha-page--jobs .maha-job-card-date,
+.maha-page--applications .maha-job-card-date {
+  white-space: nowrap;
+  line-height: 1.25;
+}
+
+.maha-page--jobs .maha-job-card-date {
+  font-size: 0.7rem;
+}
+
+.maha-page--jobs .min-width-0,
+.maha-page--applications .min-width-0 {
+  min-width: 0;
+}
+
+/* Form card */
+.maha-form-card {
+  border: none !important;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.08) !important;
+  background: #fff !important;
+  overflow: hidden;
+}
+
+.maha-form-card .card-body {
+  padding: 0.4rem !important;
+}
+
+.maha-form-card .form-floating > .form-control,
+.maha-form-card .form-floating > .form-select,
+.maha-form-card .form-floating > textarea.form-control {
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  min-height: 52px;
+}
+
+.maha-form-card .form-floating > textarea.form-control {
+  min-height: 100px;
+  padding-top: 1.25rem;
+}
+
+.maha-form-card .form-floating > label {
+  color: #64748b;
+}
+
+/* post-job.php: plain label + textarea (not .form-floating) — visible box like selects */
+.maha-page--post-job .maha-form-card textarea.form-control {
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  background-color: #fff !important;
+  padding: 0.75rem 1rem !important;
+  min-height: 7rem;
+  box-shadow: none;
+}
+
+.maha-page--post-job .maha-form-card textarea.form-control:focus {
+  border-color: #0d9488 !important;
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+/* If CKEditor replaces #editor1 */
+.maha-page--post-job .maha-form-card .cke_chrome {
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: none !important;
+}
+
+.maha-page--post-job .maha-form-card .cke_top {
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.maha-form-card .btn-lg.btn-default,
+.maha-form-card .d-grid .btn-default {
+  border-radius: 14px !important;
+  padding: 0.75rem 1.25rem !important;
+  font-weight: 600 !important;
+  border: none !important;
+}
+
+/* Filter / small form strips */
+.maha-filter-card {
+  border: none !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
+  background: #fff !important;
+  margin-bottom: 1rem !important;
+}
+
+.maha-filter-card .form-floating > .form-select {
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+/* Inventory hub tiles */
+.maha-inv-wrap {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 22px rgba(15, 23, 42, 0.06);
+  padding: 1.25rem 1rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.maha-inv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+@media (min-width: 400px) {
+  .maha-inv-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+}
+
+.maha-inv-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none !important;
+  color: #0f172a !important;
+  padding: 0.65rem 0.35rem;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f8fafc 0%, #fff 100%);
+  border: 1px solid #f1f5f9;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.maha-inv-tile:active {
+  transform: scale(0.97);
+}
+
+.maha-inv-tile .maha-inv-ic {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(145deg, #14b8a6 0%, #0d9488 100%);
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+}
+
+.maha-inv-tile .maha-inv-ic--indigo {
+  background: linear-gradient(145deg, #6366f1 0%, #4f46e5 100%);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+}
+
+.maha-inv-tile .maha-inv-ic--amber {
+  background: linear-gradient(145deg, #fbbf24 0%, #d97706 100%);
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+}
+
+.maha-inv-tile .maha-inv-ic--slate {
+  background: linear-gradient(145deg, #64748b 0%, #475569 100%);
+  box-shadow: 0 4px 12px rgba(71, 85, 105, 0.2);
+}
+
+.maha-inv-tile span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #334155;
+}
+
+/* Tables */
+.maha-table-wrap {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  background: #fff;
+}
+
+.table-maha {
+  font-size: 0.8125rem;
+  margin-bottom: 0;
+}
+
+.table-maha thead th {
+  background: #f8fafc !important;
+  color: #64748b !important;
+  font-weight: 600 !important;
+  font-size: 0.7rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid #e2e8f0 !important;
+  padding: 0.65rem 0.75rem !important;
+}
+
+.table-maha tbody td {
+  padding: 0.65rem 0.75rem !important;
+  vertical-align: middle;
+  border-color: #f1f5f9 !important;
+}
+
+.maha-page .table-responsive,
+.maha-page .card-datatable {
+  border-radius: 14px;
+  overflow: auto;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  background: #fff;
+  padding: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.maha-page .table-bordered {
+  border: 1px solid #e2e8f0 !important;
+}
+
+.maha-page .table-bordered th,
+.maha-page .table-bordered td {
+  border-color: #f1f5f9 !important;
+}
+
+/* Subscription / package cards */
+.maha-page--packages .card {
+  border: none !important;
+  border-radius: 18px !important;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Shift change button in list */
+.maha-list-card .btn.btn-sm.btn-default {
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  font-size: 0.75rem !important;
+  padding: 0.4rem 0.65rem !important;
+}
+
+/* Status pills */
+.maha-status {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+}
+
+.maha-status--pending {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.maha-status--ok {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.maha-status--bad {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+/* ---------- Form insets: template uses padding L/R 0 on .form-floating .form-control ---------- */
+.theme-maha .form-floating > .form-control,
+.theme-maha .form-floating > .form-select,
+.theme-maha .form-floating > textarea.form-control {
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+}
+
+.theme-maha .form-floating > .form-control:focus,
+.theme-maha .form-floating > .form-control:not(:placeholder-shown) {
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+}
+
+.theme-maha .form-floating > label {
+  padding-left: 1rem !important;
+  padding-right: 0.75rem !important;
+}
+
+.theme-maha .form-static .form-control {
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+}
+
+.theme-maha .maha-form-card .form-floating > textarea.form-control {
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+}
+
+/* ---------- Job detail (job-details.php) ---------- */
+.maha-page--job-detail {
+  max-width: 720px;
+  padding-bottom: 6rem !important;
+}
+
+.maha-job-detail-hero-wrap {
+  margin-left: -12px;
+  margin-right: -12px;
+}
+
+@media (min-width: 576px) {
+  .maha-job-detail-hero-wrap {
+    margin-left: 0;
+    margin-right: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.12);
+  }
+}
+
+.maha-job-detail-hero {
+  position: relative;
+  min-height: 220px;
+  border-radius: 0 0 20px 20px;
+  overflow: hidden;
+}
+
+@media (min-width: 576px) {
+  .maha-job-detail-hero {
+    border-radius: 20px;
+  }
+}
+
+.maha-job-detail-hero-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.maha-job-detail-hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.maha-job-detail-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.15) 0%, rgba(15, 23, 42, 0.75) 55%, rgba(15, 23, 42, 0.88) 100%);
+}
+
+.maha-job-detail-hero-inner {
+  position: relative;
+  z-index: 1;
+  padding: 1.1rem 1rem 1.35rem;
+  color: #fff;
+}
+
+.maha-job-detail-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+}
+
+.maha-job-detail-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 0.35rem 0;
+  letter-spacing: -0.02em;
+}
+
+.maha-job-detail-cat {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.maha-job-detail-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+  background: #fff;
+}
+
+.maha-job-detail-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.maha-job-detail-card {
+  border: none !important;
+  border-radius: 18px !important;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.07) !important;
+  background: #fff !important;
+}
+
+.maha-job-detail-card .card-body {
+  padding: 1rem 1rem !important;
+}
+
+.maha-job-detail-h2 {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  margin: 0 0 0.75rem 0;
+}
+
+.maha-skill-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f0fdfa 0%, #ecfdf5 100%);
+  color: #0f766e;
+  border: 1px solid #99f6e4;
+}
+
+.maha-job-dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.maha-job-dl > div:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.maha-job-dl dt {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748b;
+  margin: 0;
+  flex: 0 0 38%;
+  max-width: 10rem;
+}
+
+.maha-job-dl dd {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #0f172a;
+  text-align: right;
+  flex: 1 1 55%;
+  min-width: 0;
+}
+
+.maha-job-map-embed iframe {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 200px;
+  border: 0;
+}
+
+.maha-job-html {
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.maha-job-html img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.maha-job-html p:last-child {
+  margin-bottom: 0;
+}
